@@ -1,6 +1,12 @@
 ---
 name: incus-environment-management-task
 description: Provision and maintain host-level Incus artifacts — storage pools, networks, profiles, images, projects — and the standards every container on the host inherits, including stable IPv6 addressing, incus-admin access, and the /opt/changelog.md record. Use when setting up a new Incus host, and when a container accumulates unexpected or churning IPv6 addresses.
+compatibility: opencode
+metadata:
+  type: task
+  original_file: incus-environment-management-task.md
+  category: configuration
+  scope: incus
 ---
 
 # Incus Environment Management Task
@@ -30,11 +36,13 @@ Run these commands once when setting up a new incus host.
 Containers should use stable IPv6 addresses, not random temporary ones. This
 takes **two** settings, one per layer — the host profile alone does not hold.
 
-Set the host default profile, once per host:
+Set the `default` project's profile, once per host:
 
 ```bash
-incus profile set default linux.sysctl.net.ipv6.conf.all.use_tempaddr=0 linux.sysctl.net.ipv6.conf.default.use_tempaddr=0
+incus profile set default linux.sysctl.net.ipv6.conf.all.use_tempaddr=0 linux.sysctl.net.ipv6.conf.default.use_tempaddr=0 --project default
 ```
+
+> 📝 **Note** - That reaches only the `default` project's instances. Every other project sets the same sysctls on its own profile — see incus-project-management-tool.
 
 Then every NixOS payload must disable them in its own configuration:
 

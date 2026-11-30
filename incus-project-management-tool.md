@@ -44,7 +44,7 @@ incus project create acme \
   --config features.storage.buckets=true
 ```
 
-> **📝 Note** - `features.networks` is intentionally left at the default (`false`). The network lives in the `default` project so the admin manages all networks in one place.
+> 📝 **Note** - `features.networks` is intentionally left at the default (`false`). The network lives in the `default` project so the admin manages all networks in one place.
 
 ### Step 3: Configure the Default Profile
 
@@ -55,6 +55,19 @@ incus profile device add default root disk path=/ pool=default --project acme
 incus profile device add default eth0 nic network=acme-net --project acme
 ```
 
+Set the IPv6 temporary-address sysctls on that profile, so the project's containers get stable IPv6 addresses:
+
+```bash
+incus profile set default \
+  linux.sysctl.net.ipv6.conf.all.use_tempaddr=0 \
+  linux.sysctl.net.ipv6.conf.default.use_tempaddr=0 \
+  --project acme
+```
+
+> 📝 **Note** - Profiles are project-scoped: the host's `default` profile does not reach a project's instances. A payload must disable temporary addresses itself.
+>
+> 🔗 **Reference** - incus-environment-management-task — the stable-IPv6 standard and the payload half.
+
 ### Verify
 
 ```bash
@@ -62,6 +75,8 @@ incus project list
 incus network list
 incus profile show default --project acme
 ```
+
+Creating a project is an infrastructure change: record it in the host's `/opt/changelog.md` — see incus-environment-management-task for the format.
 
 ## List Projects
 
@@ -94,6 +109,6 @@ A project must be empty (no instances, images, profiles beyond default, or volum
 incus project delete acme
 ```
 
-> **⚠️ Warning** - Deleting a project does not remove the companion network. Remove it separately with `incus network delete acme-net` if no longer needed.
+> ⚠️ **Warning** - Deleting a project does not remove the companion network. Remove it separately with `incus network delete acme-net` if no longer needed.
 
 Tags: #role-system-admin
