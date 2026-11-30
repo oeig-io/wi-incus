@@ -1,3 +1,14 @@
+---
+name: incus-profile-management-task
+description: Apply and adjust Incus profiles — use when you need to see what a profile defines, change the configuration values or devices it carries, or push a profile change onto containers that are already running. To create a project's default profile in the first place, use incus-project-management-tool.
+compatibility: opencode
+metadata:
+  type: task
+  original_file: incus-profile-management-task.md
+  category: configuration
+  scope: incus
+---
+
 # Incus Profile Management Task
 
 The purpose of this task is to manage incus profiles that define container configuration defaults.
@@ -11,6 +22,8 @@ This task covers:
 - Resource limits
 
 Standard host provisioning commands (run once per new host) are in incus-environment-management-task.
+
+> 📝 **Note** - Profiles are project-scoped. Pass `--project <name>` to work on another project's profiles; without it the command applies to the current project.
 
 ## View Profiles
 
