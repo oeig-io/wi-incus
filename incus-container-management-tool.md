@@ -1,6 +1,6 @@
 ---
 name: incus-container-management-tool
-description: Configure Incus containers and enter them as a specific user — use when you need to run a command inside a container as another account, change instance configuration, or reach a container's systemd user services, which need a real login session rather than `su`.
+description: Configure Incus containers and enter them as a specific user — use when you need to run a command inside a container as another account, change instance configuration, reach a container's systemd user services, which need a real login session rather than `su`, or tunnel a local port to a TCP service running inside a container.
 compatibility: opencode
 metadata:
   type: tool
@@ -11,7 +11,7 @@ metadata:
 
 # Incus Container Management
 
-The purpose of this tool is to configure Incus containers and to get inside one as a particular user — including inside one in a way that can reach that user's own systemd services.
+The purpose of this tool is to configure Incus containers and to reach inside one — as a particular user (including that user's own systemd services) or over a tunnel to a TCP service it runs.
 
 ## TOC
 
@@ -19,6 +19,7 @@ The purpose of this tool is to configure Incus containers and to get inside one 
 - [Run as User](#run-as-user)
   - [A Shell Is Not a Session](#a-shell-is-not-a-session)
   - [Commands That Need a Session](#commands-that-need-a-session)
+- [Forward a Port to a Container](#forward-a-port-to-a-container)
 
 ## Set Container Description
 
@@ -97,3 +98,9 @@ loginctl enable-linger <username>
 ```
 
 Lingering keeps the user manager alive across logouts so its units run with nobody logged in. It also keeps them alive after the account is offboarded, so it has to be cleared as part of offboarding.
+
+## Forward a Port to a Container
+
+Reach a TCP service running inside a container from your workstation — `incus port-forward <container> <target-port> <local-port>` opens a local tunnel to it, listening on 127.0.0.1 unless another address is given. Prefix the container with its remote (`<remote>:<container>`) when the instance lives on another server.
+
+> 📝 **Note** - Introduced in Incus 7.3, and backported to 7.0.2 in the 7.0 LTS channel we run. The client and the server must both carry it; check with `incus version`.

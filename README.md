@@ -22,7 +22,8 @@ Authoring and formatting follow `wi-base/WORK_INSTRUCTIONS.md`.
 
 **Tools**
 
-- `incus-container-management-tool.md` — configure containers
+- `incus-container-management-tool.md` — configure containers, run as a
+  specific user, and tunnel a local port to a service inside one
 - `incus-export-import-tool.md` — export to a file or stream to rsync.net
   age-encrypted, and import back; covers 6.0-client stdin/stdout gaps
 - `incus-disk-management-tool.md` — map a host disk into a container, and
