@@ -77,7 +77,7 @@ A generic clone handles what is generic. An application-specific instance carrie
 Check in this order:
 
 1. **The owning `host-*` or `install-*` repo** for a clone script (e.g., `host-idempiere/clone.sh`) — read its `--help` and use it.
-2. **That repo's `AGENTS.md` / `CLAUDE.md` / `README.md`** for cloning guidance or prohibitions.
+2. **That repo's `AGENTS.md` / `README.md`** for cloning guidance or prohibitions.
 3. **Only if neither exists**, clone ad-hoc with the steps below — and report to the owner that a dedicated script would be worth writing.
 
 | Instance | Dedicated script |
