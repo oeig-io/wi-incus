@@ -92,14 +92,11 @@ incus project switch acme
 
 ## Restrict a Project
 
-To limit resource consumption or block security-sensitive features:
+The purpose of a project restriction is to stop anyone working in the project from reaching the host — privileged containers, host-path disks, proxy devices, low-level options.
 
-```bash
-incus project set acme restricted=true
-incus project set acme limits.containers=10
-```
+Restrict a project when you give someone other than an admin access to it. Do not restrict it at creation: restrictions bind the admin as well, and they block the proxy device that `launch.sh` adds to payloads with an inbound port. A project only admins reach gains nothing, because an admin can lift the restriction.
 
-See `incus project set --help` for available options.
+The steps, and the order they go in, are in incus-remote-management-tool => "Project-Scoped User Access". To cap resources without restricting: `incus project set acme limits.instances=10`.
 
 ## Delete a Project
 
