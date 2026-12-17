@@ -259,7 +259,7 @@ A clone removes `myapp-backup-timer.nix` and its import; nothing else changes, a
 
 **Subtraction removes the declaration, not the unit — mind the first-boot window.** NixOS boots the generation the *source* built; `configuration.nix` is only input to a rebuild. A subtracted timer is therefore still live from the clone's first boot until the reconciling rebuild tears it down, and its boot delay can elapse inside that gap. There is no way to boot a container without timers: `systemd.mask=` lives on a kernel command line a container does not own, and an offline `/dev/null` mask cannot be written because `/etc/systemd/system` is a read-only symlink into `/etc/static/`. Two things close the gap instead:
 
-- **The payload budgets for it.** Every timer it ships carries a boot delay longer than a clone script needs to settle and disarm — see `container-management` → "Give Every Payload Timer a Clone Buffer", which owns the required value.
+- **The payload budgets for it.** Every timer it ships carries a boot delay longer than a clone script needs to settle and disarm — see `wi-container-management` → "Give Every Payload Timer a Clone Buffer", which owns the required value.
 - **The clone script disarms on first boot**, with a *runtime* mask (`systemctl mask --runtime --now`, which lands in `/run` and evaporates on the next restart), for the subtracted units only. Units that were kept are units someone decided a clone may run; stopping those would contradict the manifest.
 
 This one imperative act is not shadowing. Shadowing means runtime state that *contradicts* declared config; by that point config no longer declares the unit at all, so stopping it **agrees** with config. Keeping the mask in `/run` matters for the same reason verification runs after the restart: neither may be able to conceal a subtraction that silently failed.
@@ -360,7 +360,7 @@ A verification that can silently output nothing is worse than none, because it r
 
 The purpose of this checklist is to author a clone script, and to audit one after the payload it clones has changed.
 
-This is important because a clone script goes stale silently: a new module, a new credential, or a new integration lands in the repo and the script keeps reporting success while the artifact it produces is no longer safe. **Treat this list as a first-class part of a `host-*`/`install-*` repo** — run it when you write the script, and again whenever the payload gains a `.nix` module, a secret, or an outbound integration. See `container-management/README.md` for where it sits in the repo-creation flow.
+This is important because a clone script goes stale silently: a new module, a new credential, or a new integration lands in the repo and the script keeps reporting success while the artifact it produces is no longer safe. **Treat this list as a first-class part of a `host-*`/`install-*` repo** — run it when you write the script, and again whenever the payload gains a `.nix` module, a secret, or an outbound integration. See `wi-container-management/README.md` for where it sits in the repo-creation flow.
 
 **Guards — refuse before touching anything**
 
@@ -385,7 +385,7 @@ This is important because a clone script goes stale silently: a new module, a ne
 - [ ] Every file in the repo's egress inventory is scrubbed, credentials **and** destination config
 - [ ] Every armed schedule is disarmed **declaratively**, by subtracting its module and import
 - [ ] Subtracted units are also masked at runtime on first boot, closing the window before the rebuild
-- [ ] Every timer the payload ships has a boot buffer larger than that window (see `container-management`)
+- [ ] Every timer the payload ships has a boot buffer larger than that window (see `wi-container-management`)
 - [ ] A manifest classifies every `.nix` in the repo, and the script **refuses** when one is unclassified
 - [ ] The unclassified-secret scan runs against the booted clone, with an explicit allowlist
 
